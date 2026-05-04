@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login - Mahesh co-op bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="card">
+            <h2 style="color: #0066cc; margin-bottom: 5px;">🏛️ Secure Login</h2>
+            <p style="color: #777; margin-bottom: 25px;">Banking Management System</p>
+
+            {% if error %}<p class="error" style="padding: 10px; border-radius: 5px;">{{ error }}</p>{% endif %}
+
+            <form method="POST" action="/login">
+                <input type="text" name="username" placeholder="Admin Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login to Dashboard</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

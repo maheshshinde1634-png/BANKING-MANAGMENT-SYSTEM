@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Open Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="card">
+            <h2 style="color: #0066cc; margin-bottom: 20px;">➕ New Account</h2>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <ul class="flashes" style="padding: 0; list-style-type: none;">
+                {% for category, message in messages %}
+                  <li class="{{ category }}" style="padding: 10px; border-radius: 5px; margin-bottom: 15px;">{{ message }}</li>
+                {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/open_account">
+                <input type="text" name="account_no" placeholder="Create Account Number (e.g. ACC1006)" required>
+                <input type="text" name="name" placeholder="Customer Full Name" required>
+                <input type="number" step="0.01" name="balance" placeholder="Initial Deposit (₹)" required>
+                
+                <input type="password" name="password" placeholder="Create Customer Password" required>
+                
+                <button type="submit">Create Account</button>
+                <a href="/dashboard" style="display:block; margin-top:15px; text-decoration:none; color:#777; font-weight: 600;">Back to Dashboard</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

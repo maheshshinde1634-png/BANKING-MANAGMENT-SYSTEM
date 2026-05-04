@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Withdraw Funds</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="card">
+            <h2 style="color: #0066cc; margin-bottom: 20px;">🏧 Withdraw Money</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <ul class="flashes" style="padding: 0; list-style-type: none;">
+                {% for category, message in messages %}
+                  <li class="{{ category }}" style="padding: 10px; border-radius: 5px; margin-bottom: 15px;">{{ message }}</li>
+                {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/withdraw">
+                <input type="text" name="account_no" placeholder="Enter Account Number" required>
+                <input type="number" step="0.01" name="amount" placeholder="Enter Amount (₹)" required>
+                <button type="submit">Confirm Withdrawal</button>
+            </form>
+
+            <a href="/dashboard" style="display:block; margin-top:25px; text-decoration:none; color:#777; font-weight: 600;">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

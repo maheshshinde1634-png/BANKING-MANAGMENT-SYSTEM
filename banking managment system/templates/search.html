@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="card">
+            <h2 style="color: #0066cc; margin-bottom: 20px;">🔍 Search Account</h2>
+            
+            <form method="POST">
+                <input type="text" name="account_no" placeholder="Account Number" required>
+                <button type="submit">Search</button>
+            </form>
+
+            {% if result %}
+                <div style="margin-top: 25px; border-top: 2px solid #eee; padding-top: 20px; text-align: left;">
+                    <p style="margin: 8px 0; color: #555;"><strong>Name:</strong> <span style="color: #333;">{{ result.name }}</span></p>
+                    <p style="margin: 8px 0; color: #555;"><strong>Account No:</strong> <span style="color: #333;">{{ result.account_no }}</span></p>
+                    <p style="margin: 8px 0; color: #555;"><strong>Balance:</strong> <span style="color: #28a745; font-weight: bold;">₹{{ result.balance }}</span></p>
+                </div>
+            {% elif request.method == 'POST' and not result %}
+                <p class="error" style="margin-top: 15px; padding: 10px; border-radius: 5px;">No account found with that number.</p>
+            {% endif %}
+
+            <a href="/dashboard" style="display:block; margin-top:25px; text-decoration:none; color:#777; font-weight: 600;">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

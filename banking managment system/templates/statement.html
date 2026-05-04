@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Statement</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .table-container { overflow-x: auto; margin-top: 25px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 12px; border-bottom: 1px solid #eee; }
+        th { background-color: #f4f6f8; color: #555; font-weight: 600; }
+        .deposit { color: #28a745; font-weight: bold; }
+        .withdraw { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container" style="max-width: 800px; margin: 40px auto;">
+        
+        <div class="header">
+            <h2>📜 Account Statement</h2>
+            <a href="/dashboard" class="logout-btn" style="color: #0066cc; border-color: #0066cc;">Back to Dashboard</a>
+        </div>
+
+        <div class="card" style="max-width: 100%; padding: 30px; text-align: center;">
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <ul class="flashes" style="padding: 0; list-style-type: none;">
+                {% for category, message in messages %}
+                  <li class="{{ category }}" style="padding: 10px; border-radius: 5px; margin-bottom: 15px;">{{ message }}</li>
+                {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/statement" style="max-width: 400px; margin: 0 auto;">
+                <input type="text" name="account_no" placeholder="Enter Account Number" required value="{{ acc_no if acc_no else '' }}">
+                <button type="submit">Generate Statement</button>
+            </form>
+
+            {% if transactions %}
+            <div class="table-container">
+                <h3 style="text-align: left; color: #333; margin-bottom: 15px;">History for Account: {{ acc_no }}</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Type</th>
+                            <th>Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for tx in transactions %}
+                        <tr>
+                            <td style="color: #777; font-size: 14px;">{{ tx.created_at }}</td>
+                            <td>
+                                {% if tx.transaction_type == 'Deposit' %}
+                                    <span style="background: #e6f4ea; color: #1e8e3e; padding: 4px 8px; border-radius: 4px; font-size: 13px;">Deposit</span>
+                                {% else %}
+                                    <span style="background: #fce8e6; color: #d93025; padding: 4px 8px; border-radius: 4px; font-size: 13px;">Withdrawal</span>
+                                {% endif %}
+                            </td>
+                            <td class="{% if tx.transaction_type == 'Deposit' %}deposit{% else %}withdraw{% endif %}">
+                                {% if tx.transaction_type == 'Deposit' %}+{% else %}-{% endif %}₹{{ tx.amount }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</body>
+</html>

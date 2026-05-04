@@ -1,0 +1,65 @@
+/* --- MAHESH CO-OP BANK MASTER STYLES --- */
+body { margin: 0; background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+:root {
+    --primary-blue: #003366;
+    --secondary-blue: #005b9f;
+    --accent-gold: #d4af37;
+    --success-green: #28a745;
+    --danger-red: #dc3545;
+    --bg-light: #f4f7f6;
+    --text-dark: #333333;
+}
+
+/* Panel Layout */
+.app-layout { display: flex; min-height: 100vh; }
+.sidebar { width: 260px; background-color: #003366; color: white; display: flex; flex-direction: column; box-shadow: 2px 0 10px rgba(0,0,0,0.1); z-index: 10; }
+.sidebar-brand { padding: 25px 20px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); background-color: #002244; }
+.logo-icon { font-size: 28px; color: #f39c12; } 
+.sidebar-brand h2 { font-size: 20px; margin: 0; letter-spacing: 0.5px; }
+
+/* Navigation */
+.sidebar-nav { padding: 20px 0; display: flex; flex-direction: column; }
+.sidebar-nav a { color: #b3c6ff; text-decoration: none; padding: 15px 25px; display: flex; align-items: center; gap: 12px; font-weight: 500; transition: 0.2s; }
+.sidebar-nav a:hover { background-color: #004c99; color: white; border-left: 4px solid #f39c12; }
+.sidebar-nav i { width: 20px; text-align: center; }
+
+/* Main Content Area */
+.main-content { flex: 1; display: flex; flex-direction: column; }
+.top-bar { background-color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.page-title h3 { margin: 0; color: #333; font-size: 22px; }
+.user-info { display: flex; align-items: center; gap: 15px; }
+.logout-link { color: #dc3545; text-decoration: none; font-weight: bold; border: 1px solid #dc3545; padding: 6px 15px; border-radius: 5px; transition: 0.2s; }
+.logout-link:hover { background-color: #dc3545; color: white; }
+.content-wrapper { padding: 30px; overflow-y: auto; }
+
+/* Cards & Forms (Keeping your original nice form styles) */
+.card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+button { width: 100%; padding: 12px; background: #0066cc; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px;}
+button:hover { background: #004c99; }
+
+/* --- ANIMATIONS --- */
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- FLOATING AI HELPDESK --- */
+.chat-bot-widget { position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: 'Segoe UI', sans-serif; }
+.chat-btn { background: #004c99; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+.chat-btn:hover { background: #003366; transform: scale(1.05); }
+
+.chat-window { display: none; width: 320px; height: 400px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); flex-direction: column; overflow: hidden; position: absolute; bottom: 75px; right: 0; }
+.chat-header { background: #004c99; color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+.close-chat { cursor: pointer; color: white; border: none; background: none; font-size: 18px; }
+.chat-body { flex: 1; padding: 15px; overflow-y: auto; background: #f9f9f9; display: flex; flex-direction: column; gap: 10px; }
+.chat-message { padding: 10px; border-radius: 8px; max-width: 80%; font-size: 14px; }
+.bot-msg { background: #e6f2ff; color: #004c99; align-self: flex-start; }
+.user-msg { background: #004c99; color: white; align-self: flex-end; }
+.chat-footer { padding: 10px; background: white; border-top: 1px solid #ddd; display: flex; gap: 5px; }
+.chat-footer input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px; margin: 0; }
+.chat-footer button { width: auto; background: #28a745; margin: 0; padding: 8px 15px; }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome - Mahesh Co-op Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Landing Page Specific Styles */
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #333; overflow-x: hidden; }
+        
+        /* Navigation */
+        .public-nav { background-color: #003366; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .public-nav .logo { color: white; font-size: 24px; font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .public-nav .nav-links a { color: #e6f2ff; text-decoration: none; margin-left: 20px; font-weight: 500; transition: 0.3s; }
+        .public-nav .nav-links a:hover { color: #f39c12; }
+
+        /* LIVE SCROLLING TICKER (Running Ads) */
+        .ticker-wrap { background-color: #f39c12; width: 100%; overflow: hidden; padding: 8px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); color: #002244; font-weight: bold; font-size: 14px; display: flex; white-space: nowrap; }
+        .ticker { display: inline-block; white-space: nowrap; padding-left: 100%; animation: ticker 25s linear infinite; }
+        .ticker-item { display: inline-block; padding: 0 40px; }
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Hero Login Section */
+        .hero-section { background: linear-gradient(135deg, #004c99 0%, #002244 100%); padding: 60px 20px; text-align: center; color: white; }
+        .hero-section h1 { font-size: 48px; margin-bottom: 10px; }
+        .hero-section p { font-size: 20px; opacity: 0.9; margin-bottom: 40px; }
+        
+        .login-cards { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .login-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 280px; text-align: center; color: #333; transition: transform 0.3s; }
+        .login-card:hover { transform: translateY(-5px); }
+        .login-card i { font-size: 40px; color: #004c99; margin-bottom: 15px; }
+        .btn-custom { padding: 15px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; width: 100%; transition: 0.3s; color: white; margin-top: 20px; display: block; text-decoration: none; }
+        
+        /* Content Sections */
+        .section-container { padding: 60px 50px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 36px; color: #004c99; margin-bottom: 10px; }
+        .section-subtitle { text-align: center; font-size: 16px; color: #777; margin-bottom: 40px; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: #f39c12; margin: 15px auto 0; }
+
+        /* Grid for Products & Services */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #eee; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .product-header { padding: 20px; text-align: center; color: white; }
+        .product-body { padding: 25px; }
+        .product-body ul { padding-left: 20px; color: #555; line-height: 1.8; margin-bottom: 20px; }
+        .rate-badge { background: #e6f4ea; color: #1e8e3e; padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 18px; display: inline-block; margin-bottom: 15px; }
+
+        /* Footer */
+        .public-footer { background-color: #002244; color: white; text-align: center; padding: 30px 20px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav class="public-nav">
+        <a href="/" class="logo"><i class="fas fa-university" style="color: #f39c12;"></i> Mahesh Co-op Bank</a>
+        <div class="nav-links">
+            <a href="#offers">Latest Offers</a>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+        </div>
+    </nav>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item">🎉 Festival Bonanza: Home Loans starting @ just 8.35% p.a.</div>
+            <div class="ticker-item">💳 Apply for Mahesh Platinum Card & Get ₹2,000 Amazon Voucher instantly!</div>
+            <div class="ticker-item">💰 Fixed Deposits now offering up to 7.50% p.a. for Senior Citizens.</div>
+            <div class="ticker-item">🚗 Car Loans with ZERO Processing Fees till 31st March!</div>
+            <div class="ticker-item">📱 Download our mobile app for seamless UPI payments.</div>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <h1>Your Trusted Financial Partner</h1>
+        <p>Secure, fast, and modern banking for the community.</p>
+        
+        <div class="login-cards">
+            <div class="login-card">
+                <i class="fas fa-user-lock"></i>
+                <h3>Customer Portal</h3>
+                <p style="color: #777; font-size: 14px;">View your balance, statements, and manage your account.</p>
+                <a href="/customer_login" class="btn-custom" style="background: #28a745;">Login as Customer</a>
+            </div>
+            <div class="login-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Admin Workspace</h3>
+                <p style="color: #777; font-size: 14px;">Secure portal for bank staff to manage transactions.</p>
+                <a href="/login" class="btn-custom" style="background: #333;">Login as Admin</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="section-container">
+        <h2 class="section-title">Featured Products & Offers</h2>
+        <p class="section-subtitle">Achieve your financial goals with our industry-leading rates.</p>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-header" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+                    <i class="fas fa-credit-card" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <h3 style="margin: 0;">Platinum Credit Card</h3>
+                </div>
+                <div class="product-body">
+                    <div class="rate-badge">5% Cashback</div>
+                    <ul>
+                        <li>Zero Annual Fee for the first year.</li>
+                        <li>Complimentary Airport Lounge Access.</li>
+                        <li>₹5 Lakhs complimentary travel insurance.</li>
+                    </ul>
+                    <button style="width: 100%; padding: 12px; background: #004c99; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Apply Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-header" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <i class="fas fa-home" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <h3 style="margin: 0;">Home Loans</h3>
+                </div>
+                <div class="product-body">
+                    <div class="rate-badge" style="color: #004d40; background: #e0f2f1;">From 8.35% p.a.</div>
+                    <ul>
+                        <li>Zero processing fees for a limited time.</li>
+                        <li>Flexible repayment tenure up to 30 years.</li>
+                        <li>Minimal documentation & instant approval.</li>
+                    </ul>
+                    <button style="width: 100%; padding: 12px; background: #004d40; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Check Eligibility</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-header" style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);">
+                    <i class="fas fa-rupee-sign" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <h3 style="margin: 0;">Instant Personal Loans</h3>
+                </div>
+                <div class="product-body">
+                    <div class="rate-badge" style="color: #c62828; background: #ffebee;">From 10.50% p.a.</div>
+                    <ul>
+                        <li>Loans up to ₹10 Lakhs in 5 minutes.</li>
+                        <li>No collateral or guarantors required.</li>
+                        <li>Pre-approved for existing salary account holders.</li>
+                    </ul>
+                    <button style="width: 100%; padding: 12px; background: #c62828; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Calculate EMI</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="public-footer">
+        <p>&copy; 2026 Mahesh Co-op Bank Ltd. All rights reserved.</p>
+        <p style="font-size: 12px; color: #888;">Designed & Developed for Secure Banking.</p>
+    </footer>
+
+    <div class="chat-bot-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: 'Segoe UI', sans-serif;">
+        <button id="chatToggle" style="background: #004c99; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div id="chatWindow" style="display: none; width: 320px; height: 400px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); flex-direction: column; position: absolute; bottom: 75px; right: 0; overflow: hidden;">
+            <div style="background: #004c99; color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+                <span>🤖 Mahesh AI Helpdesk</span>
+                <button id="closeChat" style="cursor: pointer; color: white; border: none; background: none; font-size: 18px;"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chatBody" style="flex: 1; padding: 15px; overflow-y: auto; background: #f9f9f9; display: flex; flex-direction: column; gap: 10px;">
+                <div style="background: #e6f2ff; color: #004c99; align-self: flex-start; padding: 10px; border-radius: 8px; max-width: 80%; font-size: 14px;">
+                    Hello! I am the Mahesh Co-op Bank AI. How can I help you today?
+                </div>
+            </div>
+            <div style="padding: 10px; background: white; border-top: 1px solid #ddd; display: flex; gap: 5px;">
+                <input type="text" id="userInput" placeholder="Ask something..." style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px; margin: 0;" />
+                <button id="sendBtn" style="width: auto; background: #28a745; color: white; border: none; border-radius: 5px; padding: 8px 15px; cursor: pointer;"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+        const sendBtn = document.getElementById('sendBtn');
+        const userInput = document.getElementById('userInput');
+        const chatBody = document.getElementById('chatBody');
+
+        chatToggle.addEventListener('click', () => {
+            chatWindow.style.display = chatWindow.style.display === 'none' || chatWindow.style.display === '' ? 'flex' : 'none';
+        });
+        closeChat.addEventListener('click', () => chatWindow.style.display = 'none');
+
+        sendBtn.addEventListener('click', async () => {
+            let text = userInput.value.trim();
+            if (!text) return;
+            
+            chatBody.innerHTML += `<div class="chat-message user-msg" style="background: #004c99; color: white; align-self: flex-end; padding: 10px; border-radius: 8px; max-width: 80%; margin-left: auto; font-size: 14px;">${text}</div>`;
+            userInput.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            try {
+                const response = await fetch('/ai_chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await response.json();
+
+                chatBody.innerHTML += `<div class="chat-message bot-msg" style="background: #e6f2ff; color: #004c99; align-self: flex-start; padding: 10px; border-radius: 8px; max-width: 80%; font-size: 14px;">${data.reply}</div>`;
+                chatBody.scrollTop = chatBody.scrollHeight;
+            } catch (error) {
+                chatBody.innerHTML += `<div class="chat-message bot-msg" style="background: #ffe6e6; color: #cc0000; align-self: flex-start; padding: 10px; border-radius: 8px; max-width: 80%; font-size: 14px;">Error connecting to AI.</div>`;
+            }
+        });
+
+        userInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendBtn.click();
+        });
+    </script>
+</body>
+</html>

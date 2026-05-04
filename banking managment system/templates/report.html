@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .table-container { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 15px; border-bottom: 1px solid #eee; }
+        th { background-color: #f4f6f8; color: #555; font-weight: 600; }
+        tr:hover { background-color: #f9fbfd; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container" style="max-width: 900px; margin: 40px auto;">
+        
+        <div class="header">
+            <h2>📊 All Accounts Ledger</h2>
+            <a href="/dashboard" class="logout-btn" style="color: #0066cc; border-color: #0066cc;">Back to Dashboard</a>
+        </div>
+
+        <div class="card" style="max-width: 100%; padding: 20px; text-align: left;">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account No</th>
+                            <th>Customer Name</th>
+                            <th>Balance (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for acc in accounts %}
+                        <tr>
+                            <td style="color: #0066cc;"><strong>{{ acc.account_no }}</strong></td>
+                            <td>{{ acc.name }}</td>
+                            <td style="color: #28a745; font-weight: bold;">₹{{ acc.balance }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #777; padding: 20px;">No accounts found in the database.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

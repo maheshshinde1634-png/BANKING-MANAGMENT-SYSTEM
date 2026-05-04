@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mahesh Co-op Bank{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-university logo-icon"></i>
+                <h2>Mahesh Co-op</h2>
+            </div>
+            <nav class="sidebar-nav">
+                {% block sidebar %}{% endblock %}
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h3>{% block page_header %}Bank Dashboard{% endblock %}</h3>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle" style="font-size: 24px; color: #004c99;"></i>
+                    <a href="/logout" class="logout-link">Secure Logout</a>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <div class="chat-bot-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: 'Segoe UI', sans-serif;">
+        <button id="chatToggle" style="background: #004c99; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-robot"></i>
+        </button>
+        
+        <div id="chatWindow" style="display: none; width: 320px; height: 400px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); flex-direction: column; position: absolute; bottom: 75px; right: 0; overflow: hidden;">
+            <div style="background: #004c99; color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+                <span>🤖 Mahesh AI Helpdesk</span>
+                <button id="closeChat" style="cursor: pointer; color: white; border: none; background: none; font-size: 18px;"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div id="chatBody" style="flex: 1; padding: 15px; overflow-y: auto; background: #f9f9f9; display: flex; flex-direction: column; gap: 10px;">
+                <div style="background: #e6f2ff; color: #004c99; align-self: flex-start; padding: 10px; border-radius: 8px; max-width: 80%; font-size: 14px;">
+                    Hello! I am the Mahesh Co-op Bank AI. How can I help you today?
+                </div>
+            </div>
+            
+            <div style="padding: 10px; background: white; border-top: 1px solid #ddd; display: flex; gap: 5px;">
+                <input type="text" id="userInput" placeholder="Ask something..." style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px; margin: 0;" />
+                <button id="sendBtn" style="width: auto; background: #28a745; color: white; border: none; border-radius: 5px; padding: 8px 15px; cursor: pointer;"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+        const sendBtn = document.getElementById('sendBtn');
+        const userInput = document.getElementById('userInput');
+        const chatBody = document.getElementById('chatBody');
+
+        chatToggle.addEventListener('click', () => {
+            chatWindow.style.display = chatWindow.style.display === 'none' || chatWindow.style.display === '' ? 'flex' : 'none';
+        });
+        closeChat.addEventListener('click', () => chatWindow.style.display = 'none');
+
+        sendBtn.addEventListener('click', async () => {
+            let text = userInput.value.trim();
+            if (!text) return;
+            
+            chatBody.innerHTML += `<div class="chat-message user-msg" style="background: #004c99; color: white; align-self: flex-end; padding: 10px; border-radius: 8px; max-width: 80%; margin-left: auto; font-size: 14px;">${text}</div>`;
+            userInput.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            try {
+                const response = await fetch('/ai_chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await response.json();
+
+                chatBody.innerHTML += `<div class="chat-message bot-msg" style="background: #e6f2ff; color: #004c99; align-self: flex-start; padding: 10px; border-radius: 8px; max-width: 80%; font-size: 14px;">${data.reply}</div>`;
+                chatBody.scrollTop = chatBody.scrollHeight;
+            } catch (error) {
+                console.error("Chat Error:", error);
+                chatBody.innerHTML += `<div class="chat-message bot-msg" style="background: #ffe6e6; color: #cc0000; align-self: flex-start; padding: 10px; border-radius: 8px; max-width: 80%; font-size: 14px;">Error connecting to AI.</div>`;
+            }
+        });
+
+        userInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendBtn.click();
+        });
+    </script>
+</body>
+</html>
